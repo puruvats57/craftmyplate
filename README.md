@@ -271,6 +271,7 @@ GET /api/analytics?from=2025-11-01&to=2025-11-30
    - `MONGODB_URI`: Your MongoDB connection string (e.g., `mongodb+srv://username:password@cluster.mongodb.net/workspace-booking`)
    - `NODE_ENV`: `production` (Set this only after initial build, or don't set it during build)
    - `PORT`: Leave blank (Render automatically assigns this)
+   - `FRONTEND_URL`: (Optional) Your Vercel frontend URL (e.g., `https://your-app.vercel.app`) - helps with CORS in production
    
    ⚠️ **Important**: If you set `NODE_ENV=production` before the build, npm might skip devDependencies. Either:
    - Don't set `NODE_ENV` during build (set it only after deployment works), OR
@@ -297,7 +298,9 @@ GET /api/analytics?from=2025-11-01&to=2025-11-30
    - Build settings are auto-detected
 
 3. **Set Environment Variable:**
-   - `VITE_API_URL`: Your deployed backend URL
+   - `VITE_API_URL`: Your deployed backend URL **with `/api` at the end**
+   - Example: `https://craftmyplate-6wp5.onrender.com/api`
+   - ⚠️ **Important**: The URL must end with `/api` (the client will auto-add it if missing, but best to include it)
 
 ### Deployment URLs
 
