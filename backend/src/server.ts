@@ -22,7 +22,7 @@ app.use('/api/rooms', roomRoutes);
 app.use('/api/analytics', analyticsRoutes);
 
 // Health check
-app.get('/health', (req, res) => {
+app.get('/health', (req: express.Request, res: express.Response) => {
   res.status(200).json({ status: 'ok', message: 'Workspace Booking API' });
 });
 

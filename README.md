@@ -255,37 +255,49 @@ GET /api/analytics?from=2025-11-01&to=2025-11-30
 
 ## Deployment
 
-### Backend Deployment (Render/Railway/Cyclic)
+### Backend Deployment on Render
 
-1. Build the project:
-   ```bash
-   cd backend
-   npm run build
-   ```
+1. **Create a new Web Service** on Render:
+   - Connect your GitHub repository
 
-2. Set environment variables:
-   - `PORT`: Server port (usually provided by platform)
-   - `MONGODB_URI`: MongoDB connection string
-   - `NODE_ENV`: `production`
+2. **Configure the service:**
+   - **Name**: `workspace-booking-backend` (or any name you prefer)
+   - **Root Directory**: `backend` ⚠️ **Important: Set this to `backend`**
+   - **Environment**: `Node`
+   - **Build Command**: `npm install --include=dev && npm run build`
+   - **Start Command**: `npm start`
 
-3. Deploy to your chosen platform:
-   - **Render**: Connect GitHub repo, set build command: `npm install && npm run build`, start command: `npm start`
+3. **Set Environment Variables:**
+   - `MONGODB_URI`: Your MongoDB connection string (e.g., `mongodb+srv://username:password@cluster.mongodb.net/workspace-booking`)
+   - `NODE_ENV`: `production` (Set this only after initial build, or don't set it during build)
+   - `PORT`: Leave blank (Render automatically assigns this)
    
+   ⚠️ **Important**: If you set `NODE_ENV=production` before the build, npm might skip devDependencies. Either:
+   - Don't set `NODE_ENV` during build (set it only after deployment works), OR
+   - Use the build command with `--include=dev` flag as shown above
 
-### Frontend Deployment (Netlify/Vercel)
+4. **Deploy**: Click "Create Web Service"
 
-1. Build the project:
-   ```bash
-   cd frontend
-   npm run build
-   ```
+   After deployment, your backend URL will be: `https://workspace-booking-backend.onrender.com`
+   Your API will be available at: `https://workspace-booking-backend.onrender.com/api`
 
-2. Set environment variable:
-   - `VITE_API_URL`: Your deployed backend API URL
+### Frontend Deployment on Render (Vercel)
 
-3. Deploy:
-   
-   - **Vercel**: Connect GitHub repo, it auto-detects Vite settings
+
+
+
+
+
+
+1. **Import project** on Vercel:
+   - Connect your GitHub repository
+
+2. **Configure:**
+   - **Root Directory**: `frontend`
+   - Build settings are auto-detected
+
+3. **Set Environment Variable:**
+   - `VITE_API_URL`: Your deployed backend URL
 
 ### Deployment URLs
 
