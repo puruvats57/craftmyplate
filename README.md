@@ -270,8 +270,7 @@ GET /api/analytics?from=2025-11-01&to=2025-11-30
 
 3. Deploy to your chosen platform:
    - **Render**: Connect GitHub repo, set build command: `npm install && npm run build`, start command: `npm start`
-   - **Railway**: Connect GitHub repo, add MongoDB service, set environment variables
-   - **Cyclic**: Connect GitHub repo, set environment variables
+   
 
 ### Frontend Deployment (Netlify/Vercel)
 
@@ -285,7 +284,7 @@ GET /api/analytics?from=2025-11-01&to=2025-11-30
    - `VITE_API_URL`: Your deployed backend API URL
 
 3. Deploy:
-   - **Netlify**: Connect GitHub repo, set build command: `npm run build`, publish directory: `dist`
+   
    - **Vercel**: Connect GitHub repo, it auto-detects Vite settings
 
 ### Deployment URLs
@@ -303,25 +302,7 @@ After deployment, update the following:
 4. **Cancel Booking**: Click "Cancel" on a booking (if > 2 hours before start)
 5. **View Analytics**: Use the date range picker in the Admin page to view analytics
 
-## Sample API Calls
 
-### Using cURL
-
-**Create Booking:**
-```bash
-curl -X POST http://localhost:3000/api/bookings \
-  -H "Content-Type: application/json" \
-  -d '{
-    "roomId": "101",
-    "userName": "Priya",
-    "startTime": "2025-11-20T10:00:00.000Z",
-    "endTime": "2025-11-20T12:30:00.000Z"
-  }'
-```
-
-**Get Analytics:**
-```bash
-curl "http://localhost:3000/api/analytics?from=2025-11-01&to=2025-11-30"
 ```
 
 ## Notes
@@ -330,4 +311,4 @@ curl "http://localhost:3000/api/analytics?from=2025-11-01&to=2025-11-30"
 - Rounding: Partial hours are charged as full hour slots
 - Conflict Detection: Uses MongoDB queries to check for overlapping confirmed bookings
 
-For detailed architecture information, see [ARCHITECTURE.md](./ARCHITECTURE.md).
+
